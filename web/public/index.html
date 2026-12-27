@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fitness tracker</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="tracker.css">
+</head>
+<body>
+<form id="login" hidden>
+  <h1>Fitness tracker</h1>
+  <label for="password">Password</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <button class="primary">Sign in</button>
+  <p id="login-error" role="alert"></p>
+</form>
+
+<main id="app" hidden>
+  <section aria-labelledby="day-name">
+    <div class="head">
+      <h1 id="day-name"></h1>
+      <p id="score"></p>
+    </div>
+    <p id="score-note"></p>
+    <ul id="day"></ul>
+  </section>
+  <section aria-labelledby="week-name">
+    <div class="head">
+      <h2 id="week-name"></h2>
+      <div class="nav">
+        <button id="prev" type="button" aria-label="Previous week">←</button>
+        <button id="next" type="button" aria-label="Next week">→</button>
+      </div>
+    </div>
+    <table id="week"></table>
+    <p id="legend"><span><i class="mark hit"></i>100</span><span><i class="mark good">85</i>Points</span><span><i class="mark miss"></i>0</span><span><i class="mark none"></i>No data</span></p>
+  </section>
+  <footer><span id="synced"></span> <a href="charts.html">All charts</a></footer>
+</main>
+
+<dialog id="edit" aria-labelledby="edit-title">
+  <form method="dialog">
+    <h2 id="edit-title"></h2>
+    <div id="edit-fields"></div>
+    <p id="edit-error" role="alert"></p>
+    <div class="actions"><button type="button" id="cancel">Cancel</button><button type="button" id="clear">Remove my entry</button><button class="primary" id="save" value="save">Save</button></div>
+  </form>
+</dialog>
+<script type="module" src="tracker.js"></script>
+</body>
+</html>

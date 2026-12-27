@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All charts</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="charts.css">
+</head>
+<body>
+<main id="app" hidden>
+  <header>
+    <p><a href="/">Back to tracker</a> <span id="status"></span></p>
+    <div class="controls">
+      <fieldset id="range"><legend class="sr">Time range</legend>
+        <label><input type="radio" name="range" value="30">30 days</label>
+        <label><input type="radio" name="range" value="90">90 days</label>
+        <label><input type="radio" name="range" value="180">180 days</label>
+      </fieldset>
+      <fieldset id="unit"><legend class="sr">Weight unit</legend>
+        <label><input type="radio" name="unit" value="kg">kg</label>
+        <label><input type="radio" name="unit" value="lb">lb</label>
+      </fieldset>
+    </div>
+  </header>
+
+  <section id="summary">
+    <h1 id="headline"></h1>
+    <p id="detail"></p>
+    <dl id="latest"></dl>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Day by day</h2>
+      <p id="cursor-date" aria-live="polite"></p>
+    </div>
+    <div id="timeline" tabindex="0" role="group" aria-label="Daily timeline. Use the left and right arrow keys to move between days."></div>
+    <p id="no-data" class="note"></p>
+    <details><summary>Show these days as a table</summary><div id="table" class="scroll"></div></details>
+  </section>
+
+  <div class="pair" id="strength">
+    <section>
+      <div class="section-head">
+        <h2>Strength</h2>
+        <select id="exercise" aria-label="Exercise"></select>
+      </div>
+      <p class="note">Estimated one-rep max, best set of each session</p>
+      <div id="lift"></div>
+      <p id="lift-read" class="read" aria-live="polite"></p>
+    </section>
+    <section>
+      <h2>Sets by muscle</h2>
+      <p class="note">Last 7 days. The line marks your usual week.</p>
+      <div id="muscles"></div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Sessions</h2>
+    <div id="sessions"></div>
+    <button id="more" type="button">Show more</button>
+  </section>
+</main>
+<script type="module" src="charts.js"></script>
+</body>
+</html>
