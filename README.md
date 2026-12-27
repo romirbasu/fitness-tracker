@@ -47,6 +47,10 @@ For any other food app, put its CSV export in `data/nutrition` of the installed 
 - Sync now: `Start-ScheduledTask 'Fitness tracker sync'`
 - Stop it: `Unregister-ScheduledTask 'Fitness tracker sync'`
 
+## License
+
+The code is under the [MIT license](LICENSE).
+
 ## Credits
 
 The [Archivo](https://github.com/Omnibus-Type/Archivo) typeface is used under the SIL Open Font License (`web/public/archivo-license.txt`).
