@@ -60,7 +60,7 @@ function draw() {
     const button = el('button', { type: 'button', ariaLabel: `${h.name}: ${v || ''} ${wordsFor(state, p)}. Edit` },
       mark(state, p),
       el('span', {}, el('strong', { textContent: h.name }), el('small', { textContent: h.goal(values) })),
-      el('span', { className: v ? 'value' : 'value empty', textContent: v || BLANK[state] }));
+      el('span', { className: v ? 'value' : 'value empty', textContent: v || (h.field === 'food' && state === 'miss' ? 'Not logged' : BLANK[state]) }));
     if (p != null) {
       const fill = el('i');
       fill.style.width = `${p}%`;

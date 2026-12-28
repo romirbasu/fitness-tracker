@@ -75,7 +75,9 @@ export function foodParts({ kcal, protein, carbs, creatine }, date, goals) {
 
 function food(values, date, today, goals) {
   // Halfway through today, low calories only mean there is still food to come.
-  if (values.kcal == null || (date === today && values.kcal < goals.kcalMin)) return null;
+  if (date === today && (values.kcal ?? 0) < goals.kcalMin) return null;
+  // Once the day is over, food that wasn't logged counts as badly as it gets.
+  if (values.kcal == null) return 0;
   const known = Object.entries(foodParts(values, date, goals)).filter(([, p]) => p != null);
   const total = known.reduce((sum, [part]) => sum + FOOD_WEIGHTS[part], 0);
   return known.reduce((sum, [part, p]) => sum + p * FOOD_WEIGHTS[part], 0) / total;
@@ -107,5 +109,7 @@ export function status(field, values, date, today, goals) {
 /** The day out of 100: the average of the goals that count, and how many did. */
 export function dayScore(values, date, today, goals) {
   const counted = FIELDS.map((f) => points(f, values, date, today, goals)).filter((p) => p != null);
-  return { counted: counted.length, score: counted.length < ENOUGH ? null : whole(counted.reduce((a, b) => a + b) / counted.length) };
+  // Unlogged food lowers the score, but isn't data that makes a day worth scoring.
+  const recorded = counted.length - (date < today && values.kcal == null ? 1 : 0);
+  return { counted: counted.length, score: recorded < ENOUGH ? null : whole(counted.reduce((a, b) => a + b) / counted.length) };
 }

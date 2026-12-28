@@ -23,6 +23,7 @@ The weekly routine, goals and scoring are at the top of `web/public/goals.js`.
 ## Food and weight
 
 Both come through Garmin when they are logged there, including MyFitnessPal if it is linked to Garmin. Weight is also read from Hevy.
+A finished day with no food logged scores 0 for food.
 For any other food app, put its CSV export in `data/nutrition` of the installed copy (see Automatic sync) and sync.
 
 ## Run it here

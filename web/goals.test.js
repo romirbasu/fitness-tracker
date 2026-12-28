@@ -36,7 +36,8 @@ test('food: calories in range, protein, carbs and creatine', () => {
   assert.equal(p('food', { ...full, kcal: 2100, protein: 60 }), 85);
   assert.equal(p('food', { kcal: 2100, creatine: true }), 100);
   assert.equal(p('food', { ...full, kcal: 2100, creatine: false }, before), 100);
-  assert.equal(p('food', { protein: 120 }), null);
+  assert.deepEqual([p('food', {}), p('food', { protein: 120 }), p('food', {}, today)], [0, 0, null]);
+  assert.equal(state('food', {}), 'miss');
   assert.deepEqual([p('food', { ...full, kcal: 900 }, today), p('food', { ...full, kcal: 2000 }, today)], [null, 100]);
 });
 
@@ -47,8 +48,9 @@ test('marks', () => {
 
 test('the day score averages the goals that count', () => {
   const day = { ...blank, sessions: ['gym'], steps: 5000, sleep: 420, wake: 480 };
-  assert.deepEqual(dayScore(day, upper, today, DEFAULT_GOALS), { counted: 4, score: 84 });
-  assert.deepEqual(dayScore({ ...blank, steps: 23 }, upper, today, DEFAULT_GOALS), { counted: 2, score: null });
+  assert.deepEqual(dayScore(day, upper, today, DEFAULT_GOALS), { counted: 5, score: 67 });
+  assert.deepEqual(dayScore(day, today, today, DEFAULT_GOALS), { counted: 4, score: 84 });
+  assert.deepEqual(dayScore({ ...blank, steps: 23 }, upper, today, DEFAULT_GOALS), { counted: 3, score: null });
 });
 
 test('typed values and goals win, and the watch tells bouldering from a commute', () => {
