@@ -79,6 +79,13 @@ def run_csv(state):
     return {}
 
 
+def run_to_garmin(state):
+    import to_garmin
+
+    to_garmin.run(state, os.environ["SEND_TO_GARMIN_FROM"].strip())
+    return {}
+
+
 def main():
     load_env()
     (DATA / "nutrition").mkdir(parents=True, exist_ok=True)
@@ -91,6 +98,8 @@ def main():
         jobs = {"hevy": run_hevy, **jobs}
     else:
         print("hevy: skipped, no HEVY_API_KEY in .env")
+    if os.environ.get("SEND_TO_GARMIN_FROM"):
+        jobs["hevyToGarmin"] = run_to_garmin  # last, so today's workouts and weight are in
     for name, job in jobs.items():
         previous = state["sources"].get(name, {})
         try:

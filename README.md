@@ -26,6 +26,12 @@ Both come through Garmin when they are logged there, including MyFitnessPal if i
 A finished day with no food logged scores 0 for food.
 For any other food app, put its CSV export in `data/nutrition` of the installed copy (see Automatic sync) and sync.
 
+## Hevy workouts in Garmin
+
+Set `SEND_TO_GARMIN_FROM` in `.env` to a date, and each Hevy workout from that day on is sent to Garmin Connect with its exercises, sets, reps and weights, plus heart rate if you wore the watch.
+It goes out with the first sync two hours after you finish. A session the watch already recorded is skipped, and later edits in Hevy are not sent.
+An exercise that shows as unknown in Garmin can be added to `sync/garmin_exercises.json` as `[category, exercise]`, using the numbers of the Garmin FIT SDK.
+
 ## Run it here
 
 - Your data: `npm run local` inside `web`
@@ -54,4 +60,5 @@ The code is under the [MIT license](LICENSE).
 
 ## Credits
 
+The exercise list for Garmin is based on [hevy2garmin](https://github.com/drkostas/hevy2garmin), under its earlier MIT license (`sync/garmin_exercises-license.txt`).
 The [Archivo](https://github.com/Omnibus-Type/Archivo) typeface is used under the SIL Open Font License (`web/public/archivo-license.txt`).

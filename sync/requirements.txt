@@ -1,1 +1,2 @@
 garminconnect==0.3.23
+fit-tool==0.10.0
